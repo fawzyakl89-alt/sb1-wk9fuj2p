@@ -1,0 +1,230 @@
+import { createContext, useContext, useState, ReactNode } from 'react';
+
+type Language = 'ar' | 'en';
+
+interface LanguageContextType {
+  language: Language;
+  toggleLanguage: () => void;
+  t: (key: string) => string;
+}
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+const translations = {
+  ar: {
+    'nav.home': 'الرئيسية',
+    'nav.projects': 'الأعمال',
+    'nav.services': 'الخدمات',
+    'nav.contact': 'التواصل',
+    'nav.consultation': 'استشارة',
+    'hero.title1': 'تحويل المساحات',
+    'hero.title2': 'بفخامة الميكروسمنت',
+    'hero.subtitle': 'Transforming Spaces with Premium Microcement',
+    'hero.features': 'Seamless • Durable • Elegant',
+    'hero.freeConsultation': 'استشارة مجانية',
+    'hero.viewWorks': 'مشاهدة الأعمال',
+    'services.title': 'خدماتنا',
+    'services.subtitle': 'Premium Microcement Solutions',
+    'services.floors': 'الأرضيات',
+    'services.floorsEn': 'Floors',
+    'services.floorsDesc': 'أرضيات سلسة بدون فواصل مع تشطيب فاخر ومتين',
+    'services.walls': 'الجدران',
+    'services.wallsEn': 'Walls',
+    'services.wallsDesc': 'جدران بملمس ناعم وأنيق يضيف لمسة عصرية',
+    'services.bathrooms': 'الحمامات',
+    'services.bathroomsEn': 'Bathrooms',
+    'services.bathroomsDesc': 'حلول مقاومة للماء وسهلة التنظيف',
+    'services.commercial': 'المساحات التجارية',
+    'services.commercialEn': 'Commercial Spaces',
+    'services.commercialDesc': 'تشطيبات احترافية للمشاريع التجارية',
+    'materials.title': 'الألوان والخامات',
+    'materials.subtitle': 'Colors & Material Details',
+    'materials.colorsTitle': 'مجموعة الألوان الفاخرة',
+    'materials.featuresTitle': 'مميزات الميكروسمنت',
+    'materials.feature1': 'سماكة 2-3 ملم فقط',
+    'materials.feature2': 'مقاوم للماء والرطوبة',
+    'materials.feature3': 'تطبيق سريع وسلس',
+    'materials.feature4': 'سهل التنظيف والصيانة',
+    'materials.feature5': 'مناسب للأرضيات الساخنة',
+    'materials.feature6': 'متوفر بألوان متعددة',
+    'materials.description': 'الميكروسمنت هو مادة تشطيب حديثة توفر سطحًا سلسًا بدون فواصل، مثاليًا للمساحات الراقية التي تتطلب تشطيبًا فاخرًا ومتينًا',
+    'whyUs.title': 'لماذا تختارنا',
+    'whyUs.subtitle': 'Why Choose Our Services',
+    'whyUs.durability': 'متانة استثنائية',
+    'whyUs.durabilityEn': 'Exceptional Durability',
+    'whyUs.durabilityDesc': 'مقاومة عالية للتآكل والخدوش، تدوم لسنوات طويلة',
+    'whyUs.waterproof': 'مقاومة للماء',
+    'whyUs.waterproofEn': 'Waterproofing',
+    'whyUs.waterproofDesc': 'حماية كاملة ضد الماء والرطوبة، مثالي للحمامات',
+    'whyUs.premium': 'تشطيب فاخر',
+    'whyUs.premiumEn': 'Premium Finishing',
+    'whyUs.premiumDesc': 'ملمس ناعم وأنيق يضيف قيمة جمالية للمساحة',
+    'whyUs.fast': 'تسليم سريع',
+    'whyUs.fastEn': 'Fast Delivery',
+    'whyUs.fastDesc': 'إنجاز المشاريع بكفاءة عالية وفي وقت قياسي',
+    'whyUs.readyTitle': 'جاهز لتحويل مساحتك؟',
+    'whyUs.readyDesc': 'احصل على استشارة مجانية واكتشف كيف يمكننا تحسين مساحتك',
+    'whyUs.contactNow': 'تواصل معنا الآن',
+    'contact.title': 'تواصل معنا',
+    'contact.subtitle': 'Get Your Free Consultation',
+    'contact.startProject': 'ابدأ مشروعك معنا',
+    'contact.formDesc': 'املأ النموذج وسنتواصل معك في أقرب وقت للحصول على استشارة مجانية ومناقشة تفاصيل مشروعك',
+    'contact.call': 'اتصل بنا',
+    'contact.email': 'البريد الإلكتروني',
+    'contact.location': 'الموقع',
+    'contact.locationValue': 'الرياض، المملكة العربية السعودية',
+    'contact.name': 'الاسم',
+    'contact.namePlaceholder': 'أدخل اسمك',
+    'contact.phone': 'رقم الجوال',
+    'contact.phonePlaceholder': '05XXXXXXXX',
+    'contact.projectType': 'نوع المشروع',
+    'contact.projectTypePlaceholder': 'اختر نوع المشروع',
+    'contact.projectTypeFloors': 'أرضيات',
+    'contact.projectTypeWalls': 'جدران',
+    'contact.projectTypeBathroom': 'حمام',
+    'contact.projectTypeCommercial': 'مساحة تجارية',
+    'contact.projectTypeOther': 'أخرى',
+    'contact.details': 'تفاصيل المشروع',
+    'contact.detailsPlaceholder': 'أخبرنا المزيد عن مشروعك...',
+    'contact.submit': 'إرسال الطلب',
+    'footer.description': 'تشطيبات فاخرة للمساحات الحديثة',
+    'footer.services': 'الخدمات',
+    'footer.links': 'الروابط',
+    'footer.ourWorks': 'أعمالنا',
+    'footer.contactUs': 'التواصل',
+    'footer.copyright': 'جميع الحقوق محفوظة © 2024 Microcement',
+    'colors.lightGrey': 'رمادي فاتح',
+    'colors.lightGreyEn': 'Light Grey',
+    'colors.warmBeige': 'بيج دافئ',
+    'colors.warmBeigeEn': 'Warm Beige',
+    'colors.darkGrey': 'رمادي داكن',
+    'colors.darkGreyEn': 'Dark Grey',
+    'colors.offWhite': 'أبيض حليبي',
+    'colors.offWhiteEn': 'Off White',
+    'colors.earthBrown': 'بني ترابي',
+    'colors.earthBrownEn': 'Earth Brown',
+    'colors.cementGrey': 'رمادي أسمنتي',
+    'colors.cementGreyEn': 'Cement Grey'
+  },
+  en: {
+    'nav.home': 'Home',
+    'nav.projects': 'Projects',
+    'nav.services': 'Services',
+    'nav.contact': 'Contact',
+    'nav.consultation': 'Consultation',
+    'hero.title1': 'Transforming Spaces',
+    'hero.title2': 'with Premium Microcement',
+    'hero.subtitle': 'تحويل المساحات بفخامة الميكروسمنت',
+    'hero.features': 'سلس • متين • أنيق',
+    'hero.freeConsultation': 'Free Consultation',
+    'hero.viewWorks': 'View Our Works',
+    'services.title': 'Our Services',
+    'services.subtitle': 'حلول ميكروسمنت متميزة',
+    'services.floors': 'Floors',
+    'services.floorsEn': 'أرضيات',
+    'services.floorsDesc': 'Seamless floors with luxurious and durable finish',
+    'services.walls': 'Walls',
+    'services.wallsEn': 'جدران',
+    'services.wallsDesc': 'Smooth and elegant textured walls adding a modern touch',
+    'services.bathrooms': 'Bathrooms',
+    'services.bathroomsEn': 'حمامات',
+    'services.bathroomsDesc': 'Water-resistant and easy-to-clean solutions',
+    'services.commercial': 'Commercial Spaces',
+    'services.commercialEn': 'مساحات تجارية',
+    'services.commercialDesc': 'Professional finishes for commercial projects',
+    'materials.title': 'Colors & Materials',
+    'materials.subtitle': 'الألوان وتفاصيل الخامات',
+    'materials.colorsTitle': 'Premium Color Collection',
+    'materials.featuresTitle': 'Microcement Features',
+    'materials.feature1': 'Only 2-3mm thickness',
+    'materials.feature2': 'Water and moisture resistant',
+    'materials.feature3': 'Quick and smooth application',
+    'materials.feature4': 'Easy to clean and maintain',
+    'materials.feature5': 'Suitable for heated floors',
+    'materials.feature6': 'Available in multiple colors',
+    'materials.description': 'Microcement is a modern finishing material that provides a seamless surface, ideal for elegant spaces requiring luxurious and durable finishing',
+    'whyUs.title': 'Why Choose Us',
+    'whyUs.subtitle': 'لماذا تختار خدماتنا',
+    'whyUs.durability': 'Exceptional Durability',
+    'whyUs.durabilityEn': 'متانة استثنائية',
+    'whyUs.durabilityDesc': 'High resistance to wear and scratches, lasting for years',
+    'whyUs.waterproof': 'Waterproofing',
+    'whyUs.waterproofEn': 'مقاومة للماء',
+    'whyUs.waterproofDesc': 'Complete protection against water and moisture, ideal for bathrooms',
+    'whyUs.premium': 'Premium Finishing',
+    'whyUs.premiumEn': 'تشطيب فاخر',
+    'whyUs.premiumDesc': 'Smooth and elegant texture adding aesthetic value to the space',
+    'whyUs.fast': 'Fast Delivery',
+    'whyUs.fastEn': 'تسليم سريع',
+    'whyUs.fastDesc': 'Completing projects efficiently in record time',
+    'whyUs.readyTitle': 'Ready to Transform Your Space?',
+    'whyUs.readyDesc': 'Get a free consultation and discover how we can improve your space',
+    'whyUs.contactNow': 'Contact Us Now',
+    'contact.title': 'Contact Us',
+    'contact.subtitle': 'احصل على استشارتك المجانية',
+    'contact.startProject': 'Start Your Project With Us',
+    'contact.formDesc': 'Fill out the form and we will contact you as soon as possible for a free consultation to discuss your project details',
+    'contact.call': 'Call Us',
+    'contact.email': 'Email',
+    'contact.location': 'Location',
+    'contact.locationValue': 'Riyadh, Saudi Arabia',
+    'contact.name': 'Name',
+    'contact.namePlaceholder': 'Enter your name',
+    'contact.phone': 'Phone Number',
+    'contact.phonePlaceholder': '05XXXXXXXX',
+    'contact.projectType': 'Project Type',
+    'contact.projectTypePlaceholder': 'Select project type',
+    'contact.projectTypeFloors': 'Floors',
+    'contact.projectTypeWalls': 'Walls',
+    'contact.projectTypeBathroom': 'Bathroom',
+    'contact.projectTypeCommercial': 'Commercial Space',
+    'contact.projectTypeOther': 'Other',
+    'contact.details': 'Project Details',
+    'contact.detailsPlaceholder': 'Tell us more about your project...',
+    'contact.submit': 'Submit Request',
+    'footer.description': 'Premium finishes for modern spaces',
+    'footer.services': 'Services',
+    'footer.links': 'Links',
+    'footer.ourWorks': 'Our Works',
+    'footer.contactUs': 'Contact',
+    'footer.copyright': 'All Rights Reserved © 2024 Microcement',
+    'colors.lightGrey': 'Light Grey',
+    'colors.lightGreyEn': 'رمادي فاتح',
+    'colors.warmBeige': 'Warm Beige',
+    'colors.warmBeigeEn': 'بيج دافئ',
+    'colors.darkGrey': 'Dark Grey',
+    'colors.darkGreyEn': 'رمادي داكن',
+    'colors.offWhite': 'Off White',
+    'colors.offWhiteEn': 'أبيض حليبي',
+    'colors.earthBrown': 'Earth Brown',
+    'colors.earthBrownEn': 'بني ترابي',
+    'colors.cementGrey': 'Cement Grey',
+    'colors.cementGreyEn': 'رمادي أسمنتي'
+  }
+};
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [language, setLanguage] = useState<Language>('ar');
+
+  const toggleLanguage = () => {
+    setLanguage(prev => prev === 'ar' ? 'en' : 'ar');
+  };
+
+  const t = (key: string): string => {
+    return translations[language][key] || key;
+  };
+
+  return (
+    <LanguageContext.Provider value={{ language, toggleLanguage, t }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+
+export function useLanguage() {
+  const context = useContext(LanguageContext);
+  if (context === undefined) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return context;
+}
